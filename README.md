@@ -1,25 +1,40 @@
 # Portfolio site
 
-A single static page (`index.html`) plus your resume PDF. No build step.
+Static single-page site, no build step.
 
-## Publish free on GitHub Pages (URL: https://<username>.github.io)
+## Layout
 
-1. On GitHub, create a **public** repo named exactly `<username>.github.io`.
-2. From this folder:
+```
+index.html          page markup only (no inline CSS/JS)
+assets/favicon.svg  favicon (was a data: URI)
+css/
+  main.css          entry point; @imports the files below in order
+  tokens.css        CSS variables, light/dark theme values
+  base.css          reset, body, .wrap, section/h2 defaults
+  components.css    shared pieces: .btn, .cta, .tags/.tag, .badge
+  nav.css           sticky nav + theme button
+  hero.css          intro header
+  projects.css      project cards
+  timeline.css      experience/education rows
+  skills.css        skills grid
+  contact.css       contact section
+  footer.css        footer
+  print.css         print overrides
+js/
+  theme-init.js     tiny blocking script in <head>; applies saved theme before first paint
+  main.js           ES module entry; wires up behaviour
+  theme.js          theme toggle + localStorage persistence
+  footer.js         current-year in footer
+```
 
-   ```bash
-   git init
-   git add .
-   git commit -m "Portfolio site"
-   git branch -M main
-   git remote add origin https://github.com/<username>/<username>.github.io.git
-   git push -u origin main
-   ```
+Each CSS file owns its own `@media (max-width: 640px)` rules so a component's styles stay in one place.
 
-3. In the repo: **Settings → Pages → Source: Deploy from a branch → main / (root)**.
-4. After a minute or two, the site is live at https://<username>.github.io.
+## Running locally
 
-## Updating
+`js/main.js` is an ES module, so the page must be served over HTTP (browsers block
+module imports from `file://`):
 
-- Edit `index.html`, commit, push.
-- To swap the resume, replace `resume.pdf` (keep the same name) and push.
+```
+python3 -m http.server 8000
+# then open http://localhost:8000
+```

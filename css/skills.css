@@ -1,0 +1,7 @@
+/* Skills grid. */
+.skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px 32px; }
+.skills h3 { font-size: 14px; font-weight: 600; margin: 0 0 10px; }
+
+@media (max-width: 640px) {
+  .skills { grid-template-columns: 1fr; }
+}
