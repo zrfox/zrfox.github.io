@@ -6,6 +6,12 @@
       "runtimeExecutable": "python",
       "runtimeArgs": ["-m", "http.server", "8123", "--bind", "127.0.0.1"],
       "port": 8123
+    },
+    {
+      "name": "load-crud-demo",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "../projects/load_crud_app/client", "run", "preview", "--", "--port", "4174", "--strictPort"],
+      "port": 4174
     }
   ]
 }

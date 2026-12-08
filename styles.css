@@ -161,7 +161,9 @@ button.repo { background: none; border: 0; padding: 0; cursor: pointer; }
   padding: 10px 18px; border-bottom: 1px solid var(--line);
 }
 .theater-title { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; }
-.theater-frame { flex: 1; min-height: 0; background: var(--bg); }
+/* White, like a browser tab: an app that sets no page background of its own
+   would otherwise show this site's dark theme through it, under black text. */
+.theater-frame { flex: 1; min-height: 0; background: #fff; }
 .theater-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
 .theater::backdrop { background: rgb(0 0 0 / 0.72); backdrop-filter: blur(3px); }
 .theater[open]::backdrop { animation: theater-fade .4s ease-out; }
