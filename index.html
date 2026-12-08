@@ -12,9 +12,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/main.css">
-  <!-- Blocking on purpose: applies the saved theme before first paint. -->
-  <script src="js/theme-init.js"></script>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Inline on purpose: applies the saved theme before first paint (no flash of the wrong theme).
+       Keep it tiny and dependency-free. Uses the same 'theme' key as main.js. -->
+  <script>
+    try {
+      const saved = localStorage.getItem('theme');
+      if (saved) document.documentElement.setAttribute('data-theme', saved);
+    } catch (e) {}
+  </script>
+  <script src="main.js" defer></script>
 </head>
 <body>
   <nav>
@@ -59,6 +66,43 @@
     <section id="projects">
       <h2><span>01</span> / Projects</h2>
       <div class="projects">
+
+        <!-- Live project: "Try it here" grows the app out of the card into a big
+             screen over the page. To add another, copy this article and change the
+             dialog's id, data-src, aria-label and title text, plus the button's
+             aria-controls. main.js does the rest. -->
+        <article class="card">
+          <div class="card-head">
+            <h3>bash2powershell</h3>
+            <span class="live">live</span>
+          </div>
+          <p class="summary">Type a command in Bash, CMD, or PowerShell and see it written in the other two as you type.</p>
+          <ul>
+            <li>Tokenizer, parser, and renderer that work entirely in the browser: no server or model, one parse per keystroke</li>
+            <li>Flags resolved per command (<code>-n</code> means something different to <code>cat</code>, <code>grep</code>, and <code>sort</code>), with variables and quoting carried across shells</li>
+            <li>450+ tests, including checks that run the translated output in real bash and compare what it prints</li>
+          </ul>
+          <div class="card-foot">
+            <div class="tags"><span class="tag">JavaScript</span><span class="tag">React</span><span class="tag">Vite</span><span class="tag">Node test runner</span></div>
+            <div class="links">
+              <button type="button" class="repo demo-toggle" aria-haspopup="dialog" aria-controls="demo-b2p">▶ Try it here</button>
+              <a class="repo" href="https://bashtopowershell.xyz" target="_blank" rel="noopener">Live site ↗</a>
+              <a class="repo" href="https://github.com/zrfox/bash-to-powershell" target="_blank" rel="noopener">View code →</a>
+            </div>
+          </div>
+          <dialog class="theater" id="demo-b2p" data-src="https://bashtopowershell.xyz" aria-label="bash2powershell, running live">
+            <div class="theater-screen">
+              <div class="theater-bar">
+                <span class="theater-title"><span class="live">live</span> bash2powershell</span>
+                <div class="links">
+                  <a class="repo" href="https://bashtopowershell.xyz" target="_blank" rel="noopener">Open in new tab ↗</a>
+                  <button type="button" class="repo theater-close">Close ✕</button>
+                </div>
+              </div>
+              <div class="theater-frame"></div>
+            </div>
+          </dialog>
+        </article>
 
         <article class="card">
           <div class="card-head">
@@ -195,7 +239,5 @@
   <footer>
     <div class="wrap">© <span id="yr">2026</span> Your Name</div>
   </footer>
-
-  <script type="module" src="js/main.js"></script>
 </body>
 </html>

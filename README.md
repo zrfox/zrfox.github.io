@@ -5,34 +5,27 @@ Static single-page site, no build step.
 ## Layout
 
 ```
-index.html          page markup only (no inline CSS/JS)
-assets/favicon.svg  favicon (was a data: URI)
-css/
-  main.css          entry point; @imports the files below in order
-  tokens.css        CSS variables, light/dark theme values
-  base.css          reset, body, .wrap, section/h2 defaults
-  components.css    shared pieces: .btn, .cta, .tags/.tag, .badge
-  nav.css           sticky nav + theme button
-  hero.css          intro header
-  projects.css      project cards
-  timeline.css      experience/education rows
-  skills.css        skills grid
-  contact.css       contact section
-  footer.css        footer
-  print.css         print overrides
-js/
-  theme-init.js     tiny blocking script in <head>; applies saved theme before first paint
-  main.js           ES module entry; wires up behaviour
-  theme.js          theme toggle + localStorage persistence
-  footer.js         current-year in footer
+index.html          page markup, plus a tiny inline <head> script that applies the
+                    saved theme before first paint (avoids a flash of the wrong theme)
+styles.css          all styles, in cascade order: tokens → base → components → nav →
+                    hero → projects → timeline → skills → contact → footer
+main.js             page behaviour (theme toggle, footer year); loaded with `defer`
+assets/favicon.svg  favicon
 ```
 
-Each CSS file owns its own `@media (max-width: 640px)` rules so a component's styles stay in one place.
+Each section of `styles.css` keeps its own `@media (max-width: 640px)` rules so a
+component's styles stay in one place.
+
+## Adding interactivity
+
+Add it to `main.js`. It runs after the DOM is parsed, so elements can be queried
+directly. If it grows enough to want splitting into modules, switch the tag to
+`<script type="module" src="main.js">` (modules are deferred automatically) and use
+`import` — note that modules need the page served over HTTP, not opened via `file://`.
 
 ## Running locally
 
-`js/main.js` is an ES module, so the page must be served over HTTP (browsers block
-module imports from `file://`):
+Open `index.html` directly, or serve it:
 
 ```
 python3 -m http.server 8000
